@@ -24,6 +24,9 @@ layout(push_constant) uniform PC {
 uint getByte(uint data, int offset) {
     return (data >> (offset * 8)) & 0xFFu;
 }
+vec3 applyGamma(vec3 rgb) {
+    return pow(rgb, vec3(1.0 / 2.2));
+}
 
 vec4 yuv2rgb(float Y, float U, float V) {
     float yN = (pc.rangeFull == 1) ? (Y / 255.0) : ((Y - 16.0) / 219.0);
@@ -35,8 +38,9 @@ vec4 yuv2rgb(float Y, float U, float V) {
     else if (pc.colorSpace == 1) rgb = vec3(yN + 1.5748 * vN, yN - 0.18733 * uN - 0.46812 * vN, yN + 1.8556 * uN);
     else                         rgb = vec3(yN + 1.402 * vN, yN - 0.344136 * uN - 0.714136 * vN, yN + 1.772 * uN);
 
-    return vec4(clamp(rgb, 0.0, 1.0), 1.0);
-}
+    rgb = applyGamma(clamp(rgb, 0.0, 1.0));
+    return vec4(rgb, 1.0);
+}w
 
 void main() {
     ivec2 px = ivec2(gl_GlobalInvocationID.xy);

@@ -24,10 +24,6 @@ float getByte(uint data, int byteIndex) {
     return float((data >> (byteIndex * 8)) & 0xFFu);
 }
 
-float getByte(uint data, int byteIndex) {
-    return float((data >> (byteIndex * 8)) & 0xFFu);
-}
-
 vec3 applyGamma(vec3 rgb) {
     return pow(rgb, vec3(1.0 / 2.2));
 }

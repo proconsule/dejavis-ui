@@ -40,7 +40,7 @@ vec4 yuv2rgb(float Y, float U, float V) {
 
     rgb = applyGamma(clamp(rgb, 0.0, 1.0));
     return vec4(rgb, 1.0);
-}w
+}
 
 void main() {
     ivec2 px = ivec2(gl_GlobalInvocationID.xy);

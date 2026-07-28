@@ -11,6 +11,7 @@
 #include "converters/NV12Converter.h"
 #include "converters/UYVYConverter.h"
 #include "converters/P010Converter.h"
+#include "converters/YUV420P10LEConverter.h"
 
 // =============================================================================
 //  Lifecycle
@@ -34,6 +35,7 @@ bool YUV2RGBPipeline::init(VulkanContext* ctx) {
             m_converters.push_back(std::make_unique<NV12Converter>());
             m_converters.push_back(std::make_unique<UYVYConverter>());
             m_converters.push_back(std::make_unique<P010Converter>());
+            m_converters.push_back(std::make_unique<YUV420P10LEConverter>());
 
         }
     }

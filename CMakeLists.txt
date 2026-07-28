@@ -314,6 +314,7 @@ set(DEJAVISUI_COMMON_SOURCES
         backend/src/video/yuv2rgb/converters/YUV420PConverter.cpp
         backend/src/video/yuv2rgb/converters/NV12Converter.cpp
         backend/src/video/yuv2rgb/converters/P010Converter.cpp
+        backend/src/video/yuv2rgb/converters/YUV420P10LEConverter.cpp
         backend/src/video/shadertoy_layer.cpp
         backend/src/db/shadertoydb.cpp
         backend/src/unimixer.cpp

@@ -446,7 +446,7 @@ void CRenderer::drawMixerVideoLayer(VkCommandBuffer cmd,
         drawVideoLayer(cmd, ds,
                    _mixerprop->pos_x, _mixerprop->pos_y,
                    finalScaleX, finalScaleY,
-                   _mixerprop->alpha, _mixerprop->y_flip,_mixerprop->useBicubic);
+                   _mixerprop->alpha, false,_mixerprop->useBicubic);
     }
 }
 

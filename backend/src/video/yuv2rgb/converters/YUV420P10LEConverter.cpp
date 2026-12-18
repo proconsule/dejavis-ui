@@ -44,7 +44,6 @@ void main() {
     uint yVal = ((px.x & 1) == 0) ? (yWord & 0xFFFFu) : (yWord >> 16);
     float Y = float(yVal & 0x3FFu);   // niente >>6
 
-    // U/V: 4:2:0 Planar 10-bit
     int cx = px.x >> 1;
     int cy = px.y >> 1;
 

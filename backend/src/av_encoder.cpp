@@ -1151,8 +1151,8 @@ bool CAV_ENCODER::InitFramesContext(uint32_t w, uint32_t h, AVPixelFormat sw_for
 
     vkfc->usage = (VkImageUsageFlagBits)(VK_IMAGE_USAGE_TRANSFER_SRC_BIT |
                   VK_IMAGE_USAGE_TRANSFER_DST_BIT |
-                  VK_IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR |
-                  VK_IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR);
+                  VK_IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR);
+
 
     if (av_hwframe_ctx_init(m_hw_frames_ref) < 0) {
         av_buffer_unref(&m_hw_frames_ref);

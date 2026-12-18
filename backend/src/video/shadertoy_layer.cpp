@@ -46,9 +46,11 @@ layout(location = 0) in vec2 outUV;
 
 void main() {
 
-    vec2 fragCoord = vec4(gl_FragCoord.x, gl_FragCoord.y, 0.0, 0.0).xy;
+    vec2 fragCoord = vec2(gl_FragCoord.x, iResolution.y - gl_FragCoord.y);
 
     vec4 fragColor = vec4(0.0, 0.0, 0.0, 1.0);
+
+
 
     // Eseguiamo lo shader
     mainImage(fragColor, fragCoord);
